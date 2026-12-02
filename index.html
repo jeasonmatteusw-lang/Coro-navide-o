@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coro Navideño | Guías de Estudio</title>
+
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Fredoka (redondeada, cálida e infantil) y Nunito (lectura amigable) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome para iconos suaves -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'cursive', 'sans-serif'],
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        crema: '#FFFDF9',
+                        bosque: {
+                            DEFAULT: '#1B4332',
+                            light: '#2D6A4F',
+                            soft: '#EAF4EF'
+                        },
+                        navidad: {
+                            red: '#D62828',
+                            redHover: '#B51D1D',
+                            gold: '#F59E0B',
+                            goldSoft: '#FEF3C7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF9;
+            color: #1E293B;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        h1, h2, h3, .font-titulo {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Contenedor responsivo 16:9 para los videos de YouTube */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+            background-color: #112A1F;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Animación suave al cambiar de sesión */
+        .panel-animado {
+            animation: aparecerSuave 0.3s ease-out forwards;
+        }
+
+        @keyframes aparecerSuave {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-bosque selection:text-white">
+
+    <!-- =========================================================================
+         CONFIGURACIÓN DEL REPERTORIO CORAL (FÁCIL DE ACTUALIZAR)
+         ========================================================================= -->
+    <script>
+        /**
+         * Configuración centralizada del Coro Navideño.
+         * Para habilitar la Sesión 2 o Sesión 3 más adelante:
+         * 1. Cambia `activa: true` en la sesión que quieras habilitar.
+         * 2. Agrega los villancicos dentro de `canciones: [...]`.
+         */
+        const DATOS_CORO = {
+            cancionero: {
+                archivo: "./villancicos_2026.pdf",
+                nombreDescarga: "Cancionero_Villancicos_Navidad_2026.pdf"
+            },
+            calentamientoVocal: {
+                titulo: "Calentamiento Vocal",
+                videoId: "1FxvclU12jE",
+                descripcion: "¡Antes de empezar a cantar, vamos a despertar nuestra voz! Sigue estos divertidos ejercicios para respirar mejor, cuidar tu garganta y lograr que todos los villancicos suenen brillantes y alegres."
+            },
+            sesiones: [
+                {
+                    id: 1,
+                    nombre: "Sesión 1",
+                    etiquetaEstado: "Disponible ahora",
+                    activa: true,
+                    canciones: [
+                        {
+                            id: "tutaina",
+                            numero: "Villancico 1",
+                            titulo: "Tutaina",
+                            videoId: "b_vW39-zqaI",
+                            notasEstudio: "¡Canta con mucha alegría y energía! Pronuncia clarito cada sílaba de «Tutaina tuturuma» sin correr, manteniendo siempre una sonrisa al cantar.",
+                            letra: `Tutaina tuturuma, tutaina tuturumaina
+Tutaina tuturuma turuma, tutaina tuturumaina
+
+Los pastores de Belén vienen a adorar al niño
+La Virgen y San José los reciben con cariño
+
+Tutaina tuturuma, tutaina tuturumaina
+Tutaina tuturuma turuma, tutaina tuturumaina
+
+Tres reyes vienen también con incienso, mirra y oro
+A ofrendar a Dios su bien con el más grande tesoro
+
+Tutaina tuturuma, tutaina tuturumaina
+Tutaina tuturuma turuma, tutaina tuturumaina
+
+Vamos todos a cantar con amor y alegría
+Porque acaba de llegar de los cielos el Mesías
+
+Tutaina tuturuma, tutaina tuturumaina
+Tutaina tuturuma turuma, tutaina tuturumaina`
+                        },
+                        {
+                            id: "hacia-belen",
+                            numero: "Villancico 2",
+                            titulo: "Hacia Belén va una burra",
+                            videoId: "GCddjBbHeAQ",
+                            notasEstudio: "Respira bien antes de los trabalenguas («Yo me remendaba, yo me remendé...») para decirlos súper claro y recuerda repetir las frases marcadas con ||: :||.",
+                            letra: `Hacia Belén va una burra, rin, rin.
+Yo me remendaba, yo me remendé,
+yo me eché un remiendo, yo me lo quité.
+Cargada de chocolate.
+Lleva en su chocolatera rin, rin.
+Yo me remendaba, yo me remendé,
+yo me eché un remiendo, yo me lo quité.
+Su molinillo y su anafre,
+||: María, María, ven acá corriendo,
+que el chocolatillo se lo están comiendo. :||
+
+En el Portal de Belén rin, rin.
+Yo me remendaba, yo me remendé,
+yo me eché un remiendo, yo me lo quité.
+Han entrado los ratones,
+Y al bueno de San José, rin, rin.
+Yo me remendaba, yo me remendé,
+yo me eché un remiendo, yo me lo quité.
+Le han roído los calzones,
+||: María, María, ven acá corriendo
+que los calzoncillos los están royendo. :||
+
+En el portal de belén rin, rin.
+Yo me remendaba, yo me remendé,
+yo me eché un remiendo, yo me lo quité.
+Ladroncillos han entrado
+Y al niño que está en la cuna rin, rin.
+Yo me remendaba, yo me remendé,
+yo me eché un remiendo, yo me lo quité.
+Los pañales le han robado.
+||: María, María, ven acá volando
+que los pañalillos los están robando. :||`
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    nombre: "Sesión 2",
+                    etiquetaEstado: "Próximamente",
+                    activa: false,
+                    mensajeProximo: "¡Muy pronto habilitaremos aquí los siguientes villancicos con sus videos de partitura y letra! Mientras tanto, puedes ir leyendo todas las canciones en tu Cancionero 2026.",
+                    canciones: []
+                },
+                {
+                    id: 3,
+                    nombre: "Sesión 3",
+                    etiquetaEstado: "Próximamente",
+                    activa: false,
+                    mensajeProximo: "En esta sesión reuniremos los últimos villancicos y el repaso general para cantar todos juntos. ¡Pronto estará disponible!",
+                    canciones: []
+                }
+            ]
+        };
+    </script>
+
+    <!-- =========================================================================
+         1. ENCABEZADO (HERO) Y DESCARGA DEL CANCIONERO
+         ========================================================================= -->
+    <header class="bg-bosque text-white border-b-4 border-navidad-gold shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                
+                <!-- Título y subtítulo -->
+                <div class="space-y-2.5 max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-bosque-light/70 border border-white/15 text-amber-200 text-xs font-bold tracking-wide uppercase">
+                        <i class="fa-solid fa-star text-navidad-gold"></i>
+                        <span>Guías de Estudio • Navidad 2026</span>
+                    </div>
+                    <h1 class="font-titulo text-4xl sm:text-5xl font-bold tracking-tight text-white">
+                        Coro Navideño
+                    </h1>
+                    <p class="text-emerald-100 text-base sm:text-lg font-medium leading-relaxed">
+                        Aprende y practica nuestros villancicos con las guías de audio, partitura y letra.
+                    </p>
+                </div>
+
+                <!-- Botón destacado de descarga del Cancionero PDF -->
+                <div class="shrink-0">
+                    <a href="./villancicos_2026.pdf"
+                       download="Cancionero_Villancicos_Navidad_2026.pdf"
+                       class="group inline-flex items-center justify-center gap-3.5 bg-navidad-red hover:bg-navidad-redHover active:scale-[0.98] text-white font-bold px-6 py-4 rounded-2xl shadow-lg shadow-black/20 border-2 border-white/20 transition-all duration-200 w-full sm:w-auto">
+                        <span class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-amber-200 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-file-pdf text-2xl"></i>
+                        </span>
+                        <span class="text-left">
+                            <span class="block text-xs font-semibold text-red-100">Letras completas para imprimir</span>
+                            <span class="block text-base sm:text-lg font-titulo tracking-wide">Descargar Cancionero (PDF)</span>
+                        </span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         CONTENIDO PRINCIPAL
+         ========================================================================= -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+        <!-- =====================================================================
+             2. SECCIÓN DE CALENTAMIENTO VOCAL
+             ===================================================================== -->
+        <section aria-labelledby="titulo-calentamiento" class="bg-white rounded-3xl border-2 border-emerald-900/10 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-emerald-900/10 bg-bosque-soft/70 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-11 h-11 rounded-2xl bg-bosque text-white flex items-center justify-center shadow-sm text-lg">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </span>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-navidad-red">Paso 1 • Prepara tu voz</span>
+                        <h2 id="titulo-calentamiento" class="font-titulo text-2xl sm:text-3xl font-bold text-bosque">
+                            Calentamiento Vocal
+                        </h2>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-bosque bg-white px-3.5 py-1.5 rounded-full border border-emerald-900/10 shadow-2xs">
+                    <i class="fa-solid fa-sparkles text-navidad-gold"></i>
+                    ¡Empecemos por aquí!
+                </span>
+            </div>
+
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                <!-- Reproductor de YouTube 16:9 -->
+                <div class="lg:col-span-7">
+                    <div class="video-container shadow-sm border border-slate-200">
+                        <iframe
+                            src="https://www.youtube.com/embed/1FxvclU12jE?rel=0"
+                            title="Calentamiento Vocal - Coro Navideño"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Descripción amigable pensada para niños -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="p-5 sm:p-6 rounded-2xl bg-crema border-2 border-amber-200/70 space-y-3">
+                        <div class="flex items-center gap-2 text-bosque font-titulo font-bold text-lg">
+                            <i class="fa-solid fa-music text-navidad-gold"></i>
+                            <span>¿Listos para cantar?</span>
+                        </div>
+                        <p class="text-slate-700 text-base sm:text-[17px] leading-relaxed font-medium">
+                            ¡Antes de empezar a cantar, vamos a despertar nuestra voz! Sigue estos divertidos ejercicios para respirar mejor, cuidar tu garganta y lograr que todos los villancicos suenen brillantes y alegres.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-sm font-semibold text-bosque-light px-2">
+                        <i class="fa-solid fa-glass-water text-sky-600"></i>
+                        <span>Ten a la mano un vasito con agua para hidratar tu voz.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. REPERTORIO POR SESIONES (PESTAÑAS Y TARJETAS DE VILLANCICOS)
+             ===================================================================== -->
+        <section aria-label="Sesiones de estudio" class="space-y-6">
+            
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-navidad-red">Paso 2 • Elige tu sesión</span>
+                <h2 class="font-titulo text-2xl sm:text-3xl font-bold text-bosque mt-0.5">
+                    Nuestros Villancicos
+                </h2>
+                <p class="text-slate-600 text-base mt-1 font-medium">
+                    Dale play al video para seguir la partitura y abre la letra cuando quieras practicarla.
+                </p>
+            </div>
+
+            <!-- Pestañas de navegación (Sesión 1, Sesión 2, Sesión 3) -->
+            <div id="tabs-sesiones" role="tablist" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-2.5 rounded-2xl border-2 border-emerald-900/10 shadow-sm">
+                <!-- Renderizado dinámico -->
+            </div>
+
+            <!-- Panel de contenido de la sesión seleccionada -->
+            <div id="panel-sesion-activa">
+                <!-- Renderizado dinámico -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         4. PIE DE PÁGINA LIMPIO ÚNICAMENTE CON EL LOGO ORIGINAL
+         ========================================================================= -->
+    <footer class="bg-white border-t border-slate-200/80 mt-14">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 flex items-center justify-center">
+            <img src="./Firmas.png"
+                 alt="Jeason Mateus"
+                 onerror="this.onerror=null; this.src='https://placehold.co/320x120/FFFFFF/1E293B?text=JEASON+MATEUS';"
+                 class="max-h-24 sm:max-h-28 w-auto object-contain select-none">
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         SCRIPT DE INTERACTIVIDAD (TABS Y ACORDEONES DE LETRAS)
+         ========================================================================= -->
+    <script>
+        let sesionActivaId = 1;
+
+        /**
+         * Dibuja las pestañas de Sesión 1, Sesión 2 y Sesión 3
+         */
+        function renderizarTabs() {
+            const contenedorTabs = document.getElementById("tabs-sesiones");
+            if (!contenedorTabs) return;
+
+            contenedorTabs.innerHTML = DATOS_CORO.sesiones.map(sesion => {
+                const seleccionada = sesion.id === sesionActivaId;
+
+                const estilosBoton = seleccionada
+                    ? "bg-bosque text-white shadow-sm"
+                    : "bg-transparent text-slate-700 hover:bg-bosque-soft/60 hover:text-bosque";
+
+                const estilosBadge = seleccionada
+                    ? (sesion.activa ? "bg-navidad-gold text-white" : "bg-white/20 text-amber-200")
+                    : (sesion.activa ? "bg-emerald-100 text-bosque" : "bg-slate-100 text-slate-500");
+
+                return `
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="${seleccionada}"
+                        onclick="cambiarSesion(${sesion.id})"
+                        class="flex flex-col items-center justify-center px-4 py-3.5 rounded-xl transition-all duration-200 cursor-pointer ${estilosBoton}">
+                        <span class="font-titulo font-bold text-lg sm:text-xl leading-tight">
+                            ${sesion.nombre}
+                        </span>
+                        <span class="mt-1 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-0.5 rounded-full ${estilosBadge}">
+                            ${sesion.activa ? '<i class="fa-solid fa-circle-play text-[10px]"></i>' : '<i class="fa-regular fa-clock text-[10px]"></i>'}
+                            ${sesion.etiquetaEstado}
+                        </span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        /**
+         * Dibuja las tarjetas de villancicos de la sesión seleccionada
+         */
+        function renderizarPanelSesion() {
+            const contenedor = document.getElementById("panel-sesion-activa");
+            const sesion = DATOS_CORO.sesiones.find(s => s.id === sesionActivaId);
+            if (!contenedor || !sesion) return;
+
+            // Vista para sesiones futuras (Sesión 2 y Sesión 3)
+            if (!sesion.activa || sesion.canciones.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="panel-animado bg-white rounded-3xl border-2 border-emerald-900/10 p-8 sm:p-12 text-center shadow-sm space-y-4">
+                        <div class="w-16 h-16 rounded-2xl bg-navidad-goldSoft text-navidad-gold flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+                        <div class="max-w-lg mx-auto space-y-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-navidad-gold">
+                                ${sesion.etiquetaEstado}
+                            </span>
+                            <h3 class="font-titulo text-2xl sm:text-3xl font-bold text-bosque">
+                                ${sesion.nombre} — ¡Muy pronto!
+                            </h3>
+                            <p class="text-slate-600 text-base leading-relaxed font-medium">
+                                ${sesion.mensajeProximo}
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <a href="./villancicos_2026.pdf"
+                               download="Cancionero_Villancicos_Navidad_2026.pdf"
+                               class="inline-flex items-center gap-2 text-sm font-bold text-bosque hover:text-navidad-red transition-colors">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Ver todas las letras en el Cancionero (PDF)</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Tarjetas de villancicos activos
+            const tarjetas = sesion.canciones.map(cancion => `
+                <article class="bg-white rounded-3xl border-2 border-emerald-900/10 shadow-sm overflow-hidden flex flex-col">
+                    <!-- Encabezado de la tarjeta -->
+                    <div class="p-5 sm:p-6 pb-4 flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-navidad-red">
+                                ${cancion.numero}
+                            </span>
+                            <h3 class="font-titulo text-2xl sm:text-[26px] font-bold text-bosque mt-0.5 leading-snug">
+                                ${cancion.titulo}
+                            </h3>
+                        </div>
+                        <span class="shrink-0 inline-flex items-center gap-1.5 bg-bosque-soft text-bosque text-xs font-bold px-3 py-1.5 rounded-full">
+                            <i class="fa-solid fa-music text-navidad-gold"></i>
+                            Guía en video
+                        </span>
+                    </div>
+
+                    <!-- Video de YouTube 16:9 -->
+                    <div class="px-5 sm:px-6 pb-5">
+                        <div class="video-container border border-slate-200 shadow-2xs">
+                            <iframe
+                                src="https://www.youtube.com/embed/${cancion.videoId}?rel=0"
+                                title="${cancion.titulo}"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Acordeón desplegable: Ver letra y notas de estudio -->
+                    <div class="mt-auto border-t border-slate-200/80 bg-crema">
+                        <button
+                            type="button"
+                            aria-expanded="false"
+                            onclick="alternarLetra('letra-${cancion.id}', this)"
+                            class="w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left text-base font-bold text-bosque hover:bg-bosque-soft/60 transition-colors cursor-pointer">
+                            <span class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-book-open-reader text-navidad-gold"></i>
+                                <span>Ver letra y notas de estudio</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-sm text-bosque transition-transform duration-200"></i>
+                        </button>
+
+                        <div id="letra-${cancion.id}" class="hidden px-5 sm:px-6 pb-6 pt-2 border-t border-slate-200/60 space-y-4">
+                            <!-- Consejo práctico -->
+                            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                                <span class="font-titulo font-bold text-bosque block mb-1">
+                                    <i class="fa-solid fa-star text-navidad-gold mr-1.5"></i>Consejo para cantar:
+                                </span>
+                                ${cancion.notasEstudio}
+                            </div>
+
+                            <!-- Letra del cancionero -->
+                            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200">
+                                <pre class="font-sans text-base text-slate-800 whitespace-pre-line leading-relaxed font-semibold">${cancion.letra}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+
+            contenedor.innerHTML = `
+                <div class="panel-animado grid grid-cols-1 md:grid-cols-2 gap-6">
+                    ${tarjetas}
+                </div>
+            `;
+        }
+
+        function cambiarSesion(id) {
+            sesionActivaId = id;
+            renderizarTabs();
+            renderizarPanelSesion();
+        }
+
+        function alternarLetra(idPanel, boton) {
+            const panel = document.getElementById(idPanel);
+            const icono = boton.querySelector(".fa-chevron-down");
+            if (!panel) return;
+
+            const oculto = panel.classList.contains("hidden");
+            if (oculto) {
+                panel.classList.remove("hidden");
+                boton.setAttribute("aria-expanded", "true");
+                if (icono) icono.style.transform = "rotate(180deg)";
+            } else {
+                panel.classList.add("hidden");
+                boton.setAttribute("aria-expanded", "false");
+                if (icono) icono.style.transform = "rotate(0deg)";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderizarTabs();
+            renderizarPanelSesion();
+        });
+    </script>
+</body>
+</html>
