@@ -14,7 +14,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome para iconos suaves -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{
+                    id: 2,
+                    nombre: "Sesión 2",
+                    etiquetaEstado: "Próximamente",
+                    activa: false,
+                    mensajeProximo: "¡Muy pronto habilitaremos aquí los siguientes villancicos con sus videos de partitura y letra! Mientras tanto, puedes ir leyendo todas las canciones en tu Cancionero 2026.",
+                    canciones: []
+                },
+                {
+                    id: 3,
+                    nombre: "Sesión 3",
+                    etiquetaEstado: "Próximamente",
+                    activa: false,
+                    mensajeProximo: "En esta sesión reuniremos los últimos villancicos y el repaso general para cantar todos juntos. ¡Pronto estará disponible!",
+                    canciones: []
+                }https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
         tailwind.config = {
@@ -191,10 +206,43 @@ que los pañalillos los están robando. :||`
                 {
                     id: 2,
                     nombre: "Sesión 2",
-                    etiquetaEstado: "Próximamente",
-                    activa: false,
-                    mensajeProximo: "¡Muy pronto habilitaremos aquí los siguientes villancicos con sus videos de partitura y letra! Mientras tanto, puedes ir leyendo todas las canciones en tu Cancionero 2026.",
-                    canciones: []
+                    etiquetaEstado: "Disponible ahora",
+                    activa: true,
+                    recordatorioCalentamiento: "¡Antes de empezar con los villancicos de esta sesión, recuerda calentar tu voz con el video de arriba, respirar suave y tener agua a la mano!",
+                    canciones: [
+                        {
+                            id: "el-burrito",
+                            numero: "Villancico 1",
+                            titulo: "El burrito",
+                            videoId: "7iCZyE-8JRE",
+                            notasEstudio: "Mantén un ritmo alegre y constante desde el inicio para que el coro avance parejo y sin apurarse.",
+                            letra: "Consulta la letra completa en tu Cancionero (PDF) o síguela directamente en el video guía."
+                        },
+                        {
+                            id: "campana",
+                            numero: "Villancico 2",
+                            titulo: "Campana",
+                            videoId: "G1qpzMM1GIM",
+                            notasEstudio: "Cuida la afinación en las notas largas y haz que suenen claras y brillantes como una campana.",
+                            letra: "Consulta la letra completa en tu Cancionero (PDF) o síguela directamente en el video guía."
+                        },
+                        {
+                            id: "tamborilero",
+                            numero: "Villancico 3",
+                            titulo: "Tamborilero",
+                            videoId: "6q9dnzgMpfE",
+                            notasEstudio: "Marca bien el pulso y pronuncia con claridad los cambios de ritmo para que todo el grupo entre a tiempo.",
+                            letra: "Consulta la letra completa en tu Cancionero (PDF) o síguela directamente en el video guía."
+                        },
+                        {
+                            id: "rodolfo-el-reno",
+                            numero: "Villancico 4",
+                            titulo: "Rodolfo el Reno",
+                            videoId: "VPJZvJUm1HI",
+                            notasEstudio: "Canta con mucha energía y expresión, cuidando la dicción en las partes más rápidas.",
+                            letra: "Consulta la letra completa en tu Cancionero (PDF) o síguela directamente en el video guía."
+                        }
+                    ]
                 },
                 {
                     id: 3,
@@ -493,9 +541,23 @@ que los pañalillos los están robando. :||`
                 </article>
             `).join("");
 
+          const bloqueRecordatorio = sesion.recordatorioCalentamiento ? `
+                <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-start sm:items-center gap-3.5 text-bosque">
+                    <span class="w-10 h-10 rounded-xl bg-navidad-gold text-white flex items-center justify-center shrink-0 text-base">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </span>
+                    <p class="text-sm sm:text-base font-bold leading-snug text-slate-800">
+                        ${sesion.recordatorioCalentamiento}
+                    </p>
+                </div>
+            ` : "";
+
             contenedor.innerHTML = `
-                <div class="panel-animado grid grid-cols-1 md:grid-cols-2 gap-6">
-                    ${tarjetas}
+                <div class="panel-animado">
+                    ${bloqueRecordatorio}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${tarjetas}
+                    </div>
                 </div>
             `;
         }
